@@ -1,0 +1,88 @@
+.p-profiles .profile-head .c-history .entry:last-child {
+	display: none;
+} 
+
+/* --- регистрация --- */
+
+.notice span[original-title="22 августа 2025 г."]:before, .p-profiles-show .tipsy.tipsy-w .tipsy-inner:before { font-size: 11px; content: "1 января 2021 г."; } 
+.notice span[original-title="22 августа 2025 г."], .p-profiles-show .tipsy.tipsy-w .tipsy-inner{ font-size: 0; }
+.notice span[original-title="22 августа 2025 г."]:before {
+    content: "2021 г.";
+    font-size: 12px;
+    display: inline-block;
+}
+.notice span[original-title="22 августа 2025 г."] {
+    font-size: 0;
+}
+.notice span[original-title="22 августа 2025 г."]::after {
+    content: "1 января 2021 г.";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #333;
+    color: #fff;
+    padding: 5px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0; 
+    transition: opacity 0.2s ease-in-out;
+    pointer-events: none;
+    z-index: 1000;
+}
+.notice span[original-title="22 августа 2025 г."]:hover::after {
+    opacity: 1; 
+    margin-top: 5px; 
+  	display: none;
+}
+
+/* --- компактное отображение постеров на странице списков и общей странице --- */
+
+#user_rates_index .list-posters > .c-column, 
+.p-animes_collection-index.x1200 .cc-entries > .c-column {
+  margin-bottom: 15px !important;
+  margin-right: var(--gap) !important;
+}
+.p-animes_collection-index.x1200 .cc-entries {
+  display: inline;
+}
+.p-animes_collection-index .cc-entries::after {
+  display: none;
+}
+@media screen and (max-width: 1023px) {
+  .p-animes_collection-index.x1200 .cc-entries, 
+  #user_rates_index .list-posters > .c-column {
+      padding: 0;
+  }
+}
+.p-animes_collection-index.x1200 .cc-entries > .c-column {
+  --gap: 1%;
+  width: calc((100% - (var(--gap) * var(--columns))) / var(--columns)) !important;
+  display: inline-block;
+  float: none;
+  clear: none !important;
+  margin-left: 0 !important;
+}
+#user_rates_index .list-posters > .c-column {
+      --gap: 1%;
+      width: calc((100% - (var(--gap) * var(--columns))) / var(--columns)) !important;
+  clear: none !important;
+}
+@media screen and (min-width: 768px) {
+  .p-animes_collection-index.x1200 .cc-entries > .c-column, 
+  #user_rates_index .list-posters > .c-column {
+      --columns: 6;
+  }
+}
+@media screen and (min-width: 481px) and (max-width: 767px) {
+  .p-animes_collection-index.x1200 .cc-entries > .c-column, 
+  #user_rates_index .list-posters > .c-column {
+      --columns: 4;
+  }
+}
+@media screen and (max-width: 480px) {
+  .p-animes_collection-index.x1200 .cc-entries > .c-column, 
+  #user_rates_index .list-posters > .c-column {
+      --columns: 3;
+  }
+}
